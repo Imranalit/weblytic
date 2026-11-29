@@ -15,8 +15,13 @@ export default function FloatingPaper() {
 
     let animId: number;
     const T = THREE;
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+    // Dynamic resolution scaling: reduced by 50% on mobile (0.5), reduced by 25% on desktop (0.75)
+    const scaleFactor = isMobile ? 0.5 : 0.75;
+
     const TW = 1200, TH = 1656;
-    const CW = 1400, CH = 1932;
+    const CW = Math.round(1400 * scaleFactor);
+    const CH = Math.round(1932 * scaleFactor);
 
     const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 
@@ -240,7 +245,7 @@ export default function FloatingPaper() {
 
     // 2. Realistic Studio Environment Reflection Map
     function makeEnvTexture() {
-      const w = 1024, h = 512;
+      const w = Math.round(1024 * scaleFactor), h = Math.round(512 * scaleFactor);
       const c = document.createElement("canvas");
       c.width = w;
       c.height = h;
@@ -286,7 +291,7 @@ export default function FloatingPaper() {
       alpha: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.5));
     renderer.toneMapping = T.NoToneMapping;
 
     const scene = new T.Scene();
@@ -318,7 +323,9 @@ export default function FloatingPaper() {
 
     // 5. Flexible Arc-Length Conserving Wave Shader Geometry
     const SW = 2.30, SH = 2.72;
-    const geo = new T.PlaneGeometry(SW, SH, 72, 96);
+    const segW = Math.round(72 * scaleFactor);
+    const segH = Math.round(96 * scaleFactor);
+    const geo = new T.PlaneGeometry(SW, SH, segW, segH);
 
     const uni = {
       uTime: { value: 0 },
