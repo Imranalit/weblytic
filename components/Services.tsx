@@ -77,14 +77,20 @@ export default function Services() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-center"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6"
         >
           {services.map((service, index) => (
             <m.div
               key={index}
               variants={fadeUp}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="glass-card p-8 relative group overflow-hidden flex flex-col"
+              className={`glass-card p-8 relative group overflow-hidden flex flex-col ${
+                index === 3
+                  ? "lg:col-span-2 lg:col-start-2"
+                  : index === 4
+                  ? "md:col-span-2 md:max-w-md md:mx-auto w-full lg:max-w-none lg:mx-0 lg:col-span-2"
+                  : "lg:col-span-2"
+              }`}
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
               
