@@ -186,7 +186,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-sm text-text-muted">Headquarters</div>
-                  <div className="font-semibold text-white">Sukkur, Sindh, Pakistan</div>
+                  <div className="font-semibold text-white">Khairpur Mirs&apos;, Sindh, Pakistan</div>
                 </div>
               </div>
             </div>
