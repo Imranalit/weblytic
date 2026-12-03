@@ -1,0 +1,41 @@
+# Weblytic
+
+> Weblytic is a software engineering and digital infrastructure agency headquartered in Khairpur Mirs', Sindh, Pakistan, serving clients worldwide. We build custom offline desktop & POS software, high-speed Next.js websites, managed cloud/cPanel infrastructure, and RAG-powered AI chatbots for websites and WhatsApp.
+
+Weblytic focuses on fast turnaround, transparent one-time or annual pricing, and zero-bloat architectures without unnecessary recurring SaaS markups.
+
+- Website: https://weblytic.cc
+- Headquarters: Khairpur Mirs', Sindh 66020, Pakistan
+- Direct Email: hello@weblytic.cc
+- WhatsApp / Phone: +92 313 1398796 (https://wa.me/923131398796)
+- Operating Hours: Monday–Saturday, 09:00–21:00 (PKT)
+
+## Core Pages
+
+- [Home](https://weblytic.cc/): Overview of core services, engineering process, pricing tiers, client testimonials, and direct project inquiry form.
+- [About Weblytic](https://weblytic.cc/about): Agency mission, engineering philosophy, and areas of technical expertise.
+- [Build a Custom Quote](https://weblytic.cc/custom-quote): Interactive project scoping tool to combine base packages with add-ons (authentication, payments, admin dashboards, databases, API integrations, CMS, multi-language, mobile companion) for a scoped quote within 24 hours.
+- [Frequently Asked Questions](https://weblytic.cc/faq): Detailed answers on offline POS systems, WhatsApp Cloud API bots, on-premise cPanel servers, Next.js vs. WordPress, and domain/email migrations (SPF/DKIM/DMARC).
+- [Careers](https://weblytic.cc/careers): Open remote roles including Business Development Executive (Lead Conversion Specialist).
+
+## Packages & Pricing
+
+- [Custom Desktop Software](https://weblytic.cc/pricing/desktop-software): $150+ USD one-time (5–7 business days). Native offline Windows/Mac applications (Electron / Python PyQt / C#) with embedded SQLite/JSON storage, CSV/Excel export, zero recurring server fees, 1 hour free training, and a 30-day bug-free guarantee.
+- [Starter Landing Page](https://weblytic.cc/pricing/starter-landing-page): $100+ USD one-time (3–5 business days). Custom Next.js 14 & Tailwind CSS single-page site with Framer Motion animations, lifetime free Netlify Edge CDN hosting, free custom domain (1st year), free SSL, and a 100% money-back satisfaction guarantee.
+- [Managed Infrastructure](https://weblytic.cc/pricing/managed-infrastructure): $50 USD/year (24–48 hours). Custom domain registration, Cloudflare Anycast DNS, cPanel or Cloud VPS hosting, free zero-downtime migration, auto-renewing SSL, weekly backups, business email with SPF/DKIM/DMARC, and a 99.9% uptime SLA.
+- [Basic AI Assistant](https://weblytic.cc/pricing/ai-assistant): $150+ USD one-time (4–6 business days). Custom-trained RAG AI chatbot for website widgets and the official WhatsApp Business Cloud API, grounded on business docs/FAQs with lead capture, human handoff routing, and a 14-day performance guarantee.
+
+## Core Services
+
+- **Custom Software**: Offline retail POS & ERP tools (with 58mm/80mm thermal receipt and barcode printing), SaaS portals, and internal automation systems.
+- **Web Development**: High-speed Next.js corporate websites, e-commerce platforms, and conversion-focused landing pages.
+- **Domains & Hosting**: Cloud & VPS hosting, zero-downtime migrations, DNS management, SSL, and custom domain business email.
+- **Local cPanel Solutions**: Private on-premise Linux and cPanel/WHM intranet servers for schools, hospitals, and offices requiring offline LAN access and local data sovereignty.
+- **AI Bot Deployment**: 24/7 customer support and order-booking bots on official Meta WhatsApp Cloud API and website chat widgets.
+
+## Optional
+
+- [Sitemap](https://weblytic.cc/sitemap.xml): XML sitemap of all publicly indexed pages.
+- [Terms of Service](https://weblytic.cc/terms): Commercial terms governing Weblytic services and deliverables.
+- [Privacy Policy](https://weblytic.cc/privacy): GDPR/UK-GDPR aligned data handling and privacy policy.
+- [Refund Policy](https://weblytic.cc/refund-policy): Eligibility and conditions for service guarantees and refunds.
