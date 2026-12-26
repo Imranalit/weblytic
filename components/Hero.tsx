@@ -57,7 +57,7 @@ export default function Hero() {
               animate="visible"
               className="text-lg md:text-xl text-text-muted mb-10 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed"
             >
-              End-to-end digital engineering for ambitious brands worldwide. We architect resilient offline-first POS & ERP systems, high-velocity Next.js web apps, self-hosted cloud servers, and custom AI agents that scale without bloated monthly fees.
+              We build websites, offline billing systems and AI assistants for growing businesses. One team handles your software, hosting and support.
             </m.p>
 
             <m.div
@@ -66,7 +66,7 @@ export default function Hero() {
               animate="visible"
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
             >
-              <ButtonLink href="#contact" size="lg" className="w-full sm:w-auto gap-2 group">
+              <ButtonLink href="/custom-quote" size="lg" className="w-full sm:w-auto gap-2 group">
                 Start a Project
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </ButtonLink>

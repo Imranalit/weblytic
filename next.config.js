@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  experimental: {cpus: 3}, output: 'export',
   poweredByHeader: false,
   images: {
     unoptimized: true,

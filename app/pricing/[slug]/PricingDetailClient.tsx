@@ -106,7 +106,7 @@ export default function PricingDetailClient({ pkg }: { pkg: PackageDetail }) {
                   </span>
 
                   <ButtonLink
-                    href={`/#contact?package=${encodeURIComponent(pkg.name)}`}
+                    href={`/?package=${encodeURIComponent(pkg.name)}#contact`}
                     variant={pkg.popular ? "primary" : "secondary"}
                     size="lg"
                     className="w-full text-sm font-bold shadow-md gap-2"
@@ -287,7 +287,7 @@ export default function PricingDetailClient({ pkg }: { pkg: PackageDetail }) {
 
               <div className="flex items-center gap-3 shrink-0">
                 <ButtonLink
-                  href={`/#contact?package=${encodeURIComponent(pkg.name)}`}
+                  href={`/?package=${encodeURIComponent(pkg.name)}#contact`}
                   variant="primary"
                   size="lg"
                   className="gap-2 font-bold shadow-lg"

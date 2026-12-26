@@ -196,14 +196,14 @@ export default function Chatbot() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ delay: 0.4, duration: 0.3 }}
               onClick={() => setIsOpen(true)}
-              className="hidden sm:flex items-center gap-2.5 bg-elevated/95 backdrop-blur-xl border border-primary/30 py-2 px-3.5 rounded-2xl shadow-xl shadow-primary/10 cursor-pointer whitespace-nowrap hover:scale-105 transition-all duration-200 group mr-3"
+              className="hidden xl:flex items-center gap-2.5 bg-elevated/95 backdrop-blur-xl border border-primary/30 py-2 px-3.5 rounded-2xl shadow-xl shadow-primary/10 cursor-pointer whitespace-nowrap hover:scale-105 transition-all duration-200 group mr-3"
             >
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
               </span>
               <span className="text-xs font-medium text-white/90 group-hover:text-white flex items-center gap-1.5">
-                👋 Have questions? <strong className="text-primary font-semibold">Chat with Konain</strong>
+                 <strong className="text-primary font-semibold">Chat with Konain</strong>
               </span>
             </m.div>
 
@@ -315,7 +315,7 @@ export default function Chatbot() {
 
             {/* Input Area: Guaranteed visible, never hidden behind taskbar! */}
             <div className="p-3 border-t border-white/10 bg-white/5 shrink-0">
-              <form onSubmit={sendMessage} className="flex items-center gap-2">
+              <a className="block text-sm text-cyan-300 mb-2" href="/consultation">Guide me to a package & estimate →</a><form onSubmit={sendMessage} className="flex items-center gap-2">
                 <input
                   type="text"
                   value={input}

@@ -80,11 +80,10 @@ export default function Services() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6"
         >
           {services.map((service, index) => (
-            <m.div
-              key={index}
+            <m.a href={["/custom-software-development","/web-development","/managed-hosting","/local-cpanel","/whatsapp-ai-chatbot"][index]} key={index}
               variants={fadeUp}
               whileHover={{ y: -8, scale: 1.02 }}
-              className={`glass-card p-8 relative group overflow-hidden flex flex-col ${
+              className={`glass-card focus-visible:ring-2 focus-visible:ring-primary p-8 relative group overflow-hidden flex flex-col ${
                 index === 3
                   ? "lg:col-span-2 lg:col-start-2"
                   : index === 4
@@ -116,12 +115,11 @@ export default function Services() {
                   ))}
                 </ul>
                 
-                <a href="#contact" className="inline-flex items-center gap-2 text-primary font-medium group/link mt-auto">
-                  Learn more
+                <p className="text-white font-semibold mb-4">{["From $150","From $100","From $50/year","Custom quote","From $150"][index]}</p>
+                <span className="inline-flex items-center gap-2 text-primary font-medium group/link mt-auto">
+                  Explore service
                   <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-                </a>
-              </div>
-            </m.div>
+                </span></div></m.a>
           ))}
         </m.div>
       </div>

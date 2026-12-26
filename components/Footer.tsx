@@ -10,7 +10,7 @@ export default function Footer() {
   
   const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("loading");
+    if(["localhost","127.0.0.1"].includes(location.hostname)){alert("Local preview: no subscription sent.");return;} setStatus("loading");
 
     const formData = new FormData();
     formData.append("form-name", "newsletter");
@@ -36,11 +36,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/10 bg-background pt-20 pb-24 sm:pb-14 z-10 overflow-hidden">
+    <footer className="relative border-t border-white/10 bg-background pt-12 pb-16 sm:pb-9 z-10 overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent opacity-50" />
       
       <div className="container mx-auto px-6 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           
           {/* Brand */}
           <div className="space-y-6">
@@ -93,19 +93,19 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-display font-bold text-white mb-6">Services</h4>
-            <ul className="space-y-4">
-              <li><a href="/#services" className="text-sm text-text-muted hover:text-primary transition-colors">Custom Software</a></li>
-              <li><a href="/#services" className="text-sm text-text-muted hover:text-primary transition-colors">Web Development</a></li>
-              <li><a href="/#services" className="text-sm text-text-muted hover:text-primary transition-colors">Domains & Hosting</a></li>
-              <li><a href="/#services" className="text-sm text-text-muted hover:text-primary transition-colors">Local cPanel Setup</a></li>
+            <h4 className="font-display font-bold text-white mb-4">Services</h4>
+            <ul className="space-y-2">
+              {[["/website-health","Website health"],["/project-tracker","Project checklist"],["/inventory-management-software","Inventory"],["/website-maintenance","Maintenance"],["/ecommerce-development","E-commerce"]].map(([url,title])=><li key={url}><a className="text-sm text-text-muted" href={url}>{title}</a></li>)}<li><a className="text-sm text-text-muted" href="/whatsapp-ai-chatbot">AI assistants</a></li><li><a href="/custom-software-development" className="text-sm text-text-muted hover:text-primary transition-colors">Custom Software</a></li>
+              <li><a href="/web-development" className="text-sm text-text-muted hover:text-primary transition-colors">Web Development</a></li>
+              <li><a href="/managed-hosting" className="text-sm text-text-muted hover:text-primary transition-colors">Domains & Hosting</a></li>
+              <li><a href="/local-cpanel" className="text-sm text-text-muted hover:text-primary transition-colors">Local cPanel Setup</a></li>
             </ul>
           </div>
 
           {/* Company */}
           <div>
-            <h4 className="font-display font-bold text-white mb-6">Company</h4>
-            <ul className="space-y-4">
+            <h4 className="font-display font-bold text-white mb-4">Company</h4>
+            <ul className="space-y-2">
               <li><a href="/about" className="text-sm text-text-muted hover:text-white transition-colors">About Us</a></li>
               <li><a href="/careers" className="text-sm text-text-muted hover:text-white transition-colors">Careers <span className="ml-1 text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full">We&apos;re Hiring</span></a></li>
               <li><a href="/#pricing" className="text-sm text-text-muted hover:text-white transition-colors">Pricing</a></li>
@@ -116,7 +116,7 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h4 className="font-display font-bold text-white mb-6">Stay Updated</h4>
+            <h4 className="font-display font-bold text-white mb-4">Stay Updated</h4>
             <p className="text-sm text-text-muted mb-4">
               Subscribe to our newsletter for the latest tech news and agency updates.
             </p>
@@ -168,7 +168,7 @@ export default function Footer() {
           
         </div>
 
-        <div id="footer-bottom-bar" className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div id="footer-bottom-bar" className="pt-5 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-sm text-text-muted">
             © {new Date().getFullYear()} Weblytic. All rights reserved.
           </div>

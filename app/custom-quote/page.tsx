@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import CustomQuoteClient from "./CustomQuoteClient";
 
 export const metadata: Metadata = {
-  title: "Build a Custom Quote — Weblytic",
+  title: "Build a Custom Quote",
   description:
     "Mix packages, stack add-on features, and tell us your timeline. We respond with a scoped quote within 24 hours.",
   alternates: { canonical: "https://weblytic.cc/custom-quote" },

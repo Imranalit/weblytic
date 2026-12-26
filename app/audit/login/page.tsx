@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import AuditLoginClient from "./AuditLoginClient";
 
 export const metadata: Metadata = {
-  title: "Agency Sign In — SEO Audit Console | Weblytic",
+  title: "Agency Sign In — SEO Audit Console",
   description: "Sign in to your Weblytic SEO Audit account to manage agency scans, white-label branding, and PDF exports.",
   alternates: {
     canonical: "https://weblytic.cc/audit/login",

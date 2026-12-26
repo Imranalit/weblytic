@@ -57,10 +57,12 @@ export default function Home() {
         </ShutterHero>
         <Services />
         <WhyUs />
+
         <Process />
         <TrustedBy />
         <Pricing />
         <Testimonials />
+        <div className="text-center relative z-10"><a href="/case-studies" className="text-cyan-300">Explore client projects →</a></div>
         <Contact />
       </main>
       <Footer />

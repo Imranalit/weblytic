@@ -20,7 +20,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!pkg) return { title: "Package Not Found | Weblytic" };
 
   return {
-    title: `${pkg.name} — Full Specifications & Pricing | Weblytic`,
+    title: `${pkg.name} — Specifications & Pricing`,
     description: pkg.tagline,
     alternates: {
       canonical: `https://weblytic.cc/pricing/${pkg.slug}`,

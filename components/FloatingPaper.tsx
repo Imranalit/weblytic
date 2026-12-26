@@ -487,7 +487,7 @@ void sheetPoint(vec2 q, out vec3 P, out vec3 NN){
 
       if (dragging) {
         const dx = e.clientX - lastPX;
-        const dy = e.clientY - lastPY;
+        const dy = e.pointerType === "touch" ? 0 : e.clientY - lastPY;
         lastPX = e.clientX;
         lastPY = e.clientY;
         dragYaw += dx * 0.007;
@@ -512,6 +512,7 @@ void sheetPoint(vec2 q, out vec3 P, out vec3 NN){
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
     canvas.addEventListener("pointerdown", handlePointerDown);
     canvas.addEventListener("pointerleave", handlePointerLeave);
 
@@ -598,6 +599,7 @@ void sheetPoint(vec2 q, out vec3 P, out vec3 NN){
       ro.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
+    window.removeEventListener("pointercancel", handlePointerUp);
       canvas.removeEventListener("pointerdown", handlePointerDown);
       canvas.removeEventListener("pointerleave", handlePointerLeave);
       geo.dispose();
@@ -617,7 +619,7 @@ void sheetPoint(vec2 q, out vec3 P, out vec3 NN){
       <canvas
         ref={canvasRef}
         className="w-full h-full block cursor-grab active:cursor-grabbing outline-none"
-        style={{ touchAction: "none" }}
+        style={{ touchAction: "pan-y pinch-zoom" }}
       />
 
       {/* Floating Interaction Hint */}

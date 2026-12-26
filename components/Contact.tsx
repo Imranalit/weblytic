@@ -9,7 +9,7 @@ export default function Contact() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [organization, setOrganization] = useState("");
-  const [teamSize, setTeamSize] = useState("1-10");
+  const [teamSize, setTeamSize] = useState("");
   const [packageNeeded, setPackageNeeded] = useState("Starter Landing Page ($100+)");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<{ fullName?: string; email?: string; message?: string }>({});
@@ -31,7 +31,7 @@ export default function Contact() {
       }
 
       if (rawPkg) {
-        const decoded = decodeURIComponent(rawPkg).trim().toLowerCase();
+        const decoded = rawPkg.trim().toLowerCase();
         const availableOptions = [
           "Starter Landing Page ($100+)",
           "Multi-Page Next.js / SaaS Web App ($400+)",
@@ -55,6 +55,7 @@ export default function Contact() {
     };
 
     handleUrlPackage();
+    const brief = new URLSearchParams(location.search).get("brief"); if(brief)setMessage(brief.slice(0,1500));
     window.addEventListener("hashchange", handleUrlPackage);
     return () => window.removeEventListener("hashchange", handleUrlPackage);
   }, []);
@@ -109,9 +110,9 @@ export default function Contact() {
     e.preventDefault();
     if (!validate()) return;
 
-    setStatus("submitting");
+    if(["localhost","127.0.0.1"].includes(location.hostname)){setStatus("success");setResponseMsg("Local preview: details validated. No inquiry was sent.");return;} setStatus("submitting");
     const success = await submitToWeb3Forms();
-    if (success) {
+    if (success) { window.dispatchEvent(new Event("inquiry-success"));
       setStatus("success");
       setResponseMsg("Thank you! Your project brief has been sent successfully. We will reply within 24 hours.");
       setFullName("");
@@ -128,8 +129,7 @@ export default function Contact() {
     e.preventDefault();
     if (!validate()) return;
 
-    // Send submission to Web3Forms in background so lead is saved
-    submitToWeb3Forms();
+
 
     const whatsAppText = `*New Project Inquiry!*\n\n*Name:* ${fullName}\n*Email:* ${email}\n*Organization:* ${organization || "N/A"}\n*Team Size:* ${teamSize}\n*Package:* ${packageNeeded}\n\n*Project Details:*\n${message}`;
 
@@ -264,7 +264,7 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label htmlFor="quote-organization" className="text-sm font-medium text-white">Organization Name</label>
+                    <label htmlFor="quote-organization" className="text-sm font-medium text-white">Organization (optional)</label>
                     <input
                       id="quote-organization"
                       name="organization"
@@ -276,7 +276,7 @@ export default function Contact() {
                   </div>
                   
                   <div className="space-y-2">
-                    <label htmlFor="quote-teamSize" className="text-sm font-medium text-white">Working Team Size</label>
+                    <label htmlFor="quote-teamSize" className="text-sm font-medium text-white">Team size (optional)</label>
                     <select
                       id="quote-teamSize"
                       name="teamSize"
@@ -284,7 +284,7 @@ export default function Contact() {
                       onChange={(e) => setTeamSize(e.target.value)}
                       className="w-full bg-background border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors appearance-none"
                     >
-                      <option value="1-10">1 - 10</option>
+                      <option value="">Prefer not to say</option><option value="1-10">1 - 10</option>
                       <option value="10-20">10 - 20</option>
                       <option value="20-50">20 - 50</option>
                       <option value="50-100">50 - 100</option>

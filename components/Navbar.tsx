@@ -10,7 +10,8 @@ const navLinks = [
   { name: "Services", href: "/#services" },
   { name: "About", href: "/about" },
   { name: "Pricing", href: "/#pricing" },
-  { name: "Careers", href: "/careers" },
+
+
   { name: "FAQ", href: "/faq" },
   { name: "SEO Audit", href: "/audit" },
   { name: "Contact", href: "/#contact" },
@@ -29,7 +30,7 @@ export default function Navbar() {
     <>
       <m.header
         className="fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300"
-        initial={{ y: -100 }}
+        initial={false}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
@@ -60,7 +61,7 @@ export default function Navbar() {
             </a>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-7">
+            <nav className="hidden lg:flex items-center gap-5">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -83,8 +84,8 @@ export default function Navbar() {
             </nav>
 
             {/* CTA Button */}
-            <div className="hidden md:flex items-center gap-3">
-              <ButtonLink href="/#contact" size="sm" className="gap-2 group shadow-md">
+            <div className="hidden lg:flex items-center gap-3">
+              <ButtonLink href="/custom-quote" size="sm" className="gap-2 group shadow-md">
                 <span>Get a Quote</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </ButtonLink>
@@ -93,7 +94,7 @@ export default function Navbar() {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden text-white p-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+              className="lg:hidden text-white p-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
               aria-label="Toggle navigation menu"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -110,7 +111,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-4 top-20 z-40 md:hidden bg-[#0B0F19]/98 p-6 rounded-2xl border border-white/15 shadow-2xl flex flex-col gap-4"
+            className="fixed inset-x-4 top-20 z-40 lg:hidden bg-[#0B0F19]/98 p-6 rounded-2xl border border-white/15 shadow-2xl flex flex-col gap-4"
           >
             {navLinks.map((link) => (
               <a
@@ -124,7 +125,7 @@ export default function Navbar() {
               </a>
             ))}
             <ButtonLink
-              href="/#contact"
+              href="/custom-quote"
               size="md"
               className="w-full mt-2"
               onClick={() => setIsMobileMenuOpen(false)}

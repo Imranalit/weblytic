@@ -112,7 +112,7 @@ export default function Pricing() {
                 </div>
 
                 <Link
-                  href={`/pricing/${plan.slug}`}
+                  href={`/pricing/${plan.slug}`} aria-label={`View Full Details for ${plan.name}`}
                   className={`w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center gap-2 transition-all duration-300 shadow-md group ${
                     plan.popular
                       ? "bg-primary-gradient text-white shadow-primary/30 hover:shadow-primary/50 hover:brightness-110"
@@ -129,12 +129,12 @@ export default function Pricing() {
 
         {/* Custom Quote Footer */}
         <div className="mt-10 md:mt-12 text-center">
-          <p className="text-sm text-text-muted mb-3">Need something that doesn&apos;t fit a package?</p>
+          <p className="text-sm text-text-muted mb-3">Compare starting prices in USD or PKR and save your estimate.</p>
           <Link
-            href="/custom-quote"
+            href="/consultation"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-primary/40 transition-all"
           >
-            <span>Build a Custom Quote</span>
+            <span>Compare packages & estimate cost</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
